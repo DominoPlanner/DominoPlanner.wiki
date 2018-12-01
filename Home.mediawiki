@@ -3,4 +3,4 @@ Welcome to the DominoPlanner wiki!
 ===== User Topics =====
 
 ===== Dev Topics =====
-[[dev:save|Saving of Objects / File Structure]]
+[[Saving-files|Saving of Objects / File Structure]]

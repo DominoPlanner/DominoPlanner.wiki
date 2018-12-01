@@ -20,4 +20,4 @@ Object file types have a property `counts[]` that can be accessed without loadin
 Every class that is serialized must have the `[ProtoContract]` decorator. For example, this is the _message_ description for an IDominoProvider:
 
 1. a
-1. b
+5. b

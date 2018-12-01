@@ -5,6 +5,8 @@ The Workspace itself is just a `List<Tuple<string, IWorkspaceLoadable>>` of refe
 
 Opening files is possible with their absolute path and their relative path, relative to the `root_path` of the Workspace.
 
+Changing the root path causes the document list of the workspace to clear.
+
 ## Different Types of Documents and their opening mechanisms
 All files that should be registered in the Workspace have to implement the interface `IWorkspaceLoadable`. The interface is actually empty, it just serves as a wrapper for all egligible document types. Those documents are opened by calling the generic static method `Workspace.Load<T>`. If the document is already opened, the reference to the object is returned, else the document is opened and added to the Workspace. 
 An interesting property of the serializer is the following: Even with inherited objects, it understands the exact type and uses its appropriate (de)serializer. So calling `Workspace.Load<IDominoProvider>()` for a `FieldDocument` file, you will get a `FieldDocument` object.

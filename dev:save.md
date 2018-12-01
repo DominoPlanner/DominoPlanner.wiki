@@ -19,5 +19,32 @@ Object file types have a property `counts[]` that can be accessed without loadin
 
 Every class that is serialized must have the `[ProtoContract]` decorator. For example, this is the _message_ description for an IDominoProvider:
 
-1. a
-5. b
+```
+1: int[] counts
+2: DominoTransfer last
+3: bool hasProtocolDefinition
+4: byte[] source_surrogate // the bytestream of the source, saved as PNG, since we can't serialize Mat
+5: IterationInformation IterationInformation
+6: byte TransparencySetting
+7: string ColorPath // on deserialize, the Workspace is asked for a correct reference to the color repository.
+8: byte[] image_filtered_surrogate
+9: DominoTransfer last_filtered
+11: string colorMode_surrogate // the name of the colormode class
+12: ObservableCollection<ColorFilter> color_filters
+13: ObservableCollection<PreFilter> pre_filters
+14: ObservableCollection<PostFilter> post_filters
+100: optional: message of type FieldParameters
+101: optional: message of type RectangleDominoProvider
+1000: bool shapes_valid
+1001: bool last_valid
+1002: bool colors_valid
+1003: bool image_valid
+```
+
+Some things are important to know about the protobuf-net (de)serializer:
+* Fields are (de)serialized in the order of their identifier. Therefore, the "state variables" have to come last, since their value might be changed by one of the setters of the previous fields.
+* For properties to be (de)serialized it takes at least private getters and setters.
+* By default, Protobuf calls the parameterless constructor (even if it is private) and then appends all serialized of a list to the initialized list (even to arrays). If the constructor does not initialize the list, a null reference exception is thrown on deserializing. This behavior can be overridden by specifying `OverwriteList = 1` on the `ProtoMember`, or by specifying `SkipConstructor=1` on the `ProtoContract`.
+* If a List was empty when it was serialized, it is deserialized with `null`. So health checks after deserializing are useful - a callback after deserialization is achieved by specifying `[ProtoAfterDeserialization]` on a method.
+* Inheritance is specified on the base class, not the inheriting classes, by specifing `[ProtoInclude(id, typeof(BaseClass))]` on the class. The id must be unique inside the base class, so no other fields (or subclasses) can have this ID. Inside the protocol of the base class, the choice of this id does not impose any restrictions.
+* One must never change the id of a field, this breaks the format. Adding fields (and removing them) is fine.

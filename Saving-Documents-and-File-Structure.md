@@ -39,7 +39,7 @@ Every class that is serialized must have the `[ProtoContract]` decorator. For ex
 1003: bool image_valid
 ```
 
-Some things are important to know about the protobuf-net (de)serializer:
+Some things are important to know about the [https://github.com/mgravell/protobuf-net/](protobuf-net) (de)serializer:
 * Fields are (de)serialized in the order of their identifier. Therefore, the "state variables" have to come last, since their value might be changed by one of the setters of the previous fields.
 * For properties to be (de)serialized it takes at least private getters and setters.
 * It is possible to define a surrogate class for system types that should be serialized. If we do not want to go through this hassle, we can also define a (private) property as a surrogate that stores the information in an easier-to-serialize format, like a string or a byte array. On serialization, it is generated from the object data, and on deserialization, it is parsed into the "real" fields.

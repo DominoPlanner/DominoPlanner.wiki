@@ -1,5 +1,3 @@
-# Saving Documents and File Structure
-
 ## Workspace
 When opening a document, no matter if Field, Color Repository or Master Plan, you have to ask the `Workspace` to open the object. The workspace keeps track of all opened files, for faster access and validity checks.
 
